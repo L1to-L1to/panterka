@@ -1,52 +1,30 @@
-
 #include <stdio.h>
 #include <math.h>
-
 /**
- * @brief Вычисляет путь, пройденный автомобилем
- * @param F сила тяги в кН
- * @param A совершенная работа в МДж
- * @return рассчитанное значение пути в метрах
- */
-double S(const double F, const double A);
-
-/**
- * @brief точка входа в программу
- * @return возвращает 0, если программа выполнена корректно
- */
+@brief вычисляет значение функции по заданной формуле
+@param R1 - значение переменной R1
+@param R2 - значение переменной R2
+@param R3 - значение переменной R3
+@return рассчитанное значение
+/
+double R(const double R1, const double R2, const double R3);
+/*
+@brief точка входа в программу
+@return 0, если программа выполнена корректно, иначе не 0
+*/
 int main()
 {
-    double F, A;
-
-    printf("Введите силу тяги F (кН): ");
-    if (scanf("%lf", &F) != 1)
-    {
-        printf("Ошибка ввода силы\n");
-        return 1;
-    }
-
-    printf("Введите работу A (МДж): ");
-    if (scanf("%lf", &A) != 1)
-    {
-        printf("Ошибка ввода работы\n");
-        return 1;
-    }
-
-    if (F <= 0 || A < 0)
-    {
-        printf("Ошибка: F > 0, A >= 0\n");
-        return 1;
-    }
-
-    printf("F = %.3f кН\n", F);
-    printf("A = %.3f МДж\n", A);
-
-    printf("S = %.3f м\n", S(F, A));
-
-    return 0;
+double R1 = 0, R2 = 0, R3 = 0;
+printf("R1 = ");
+scanf("%lf", &R1);
+printf("R2 = ");
+scanf("%lf", &R2);
+printf("R3 = ");
+scanf("%lf", &R3);
+printf("R = %lf\n",R(R1,R2,R3));
+return 0;
 }
-
-double S(const double F, const double A)
+double R(double R1, double R2, double R3)
 {
-    return (A * 1000) / F;
+return R1 + R2 + R3;
 }
