@@ -1,78 +1,67 @@
 #include <stdio.h>
-#include <math.h>
-
+#include <stdlib.h>
 /**
- * @brief Вычисляет объем конуса по заданной формуле
- * @param R радиус шара
- * @param a угол при вершине конуса в градусах
- * @return рассчитанное значение объема
- */
-double A(const double R, const double a);
-
+@brief считывает введённое значение и проверяет его на корректность
+@return считанное значение
+*/
+double GetValue();
 /**
- * @brief Вычисляет полную площадь поверхности конуса
- * @param R радиус шара
- * @param a угол при вершине конуса в градусах
- * @return рассчитанное значение площади
- */
-double B(const double R, const double a);
-
+@brief проверяет, что значение больше 0
+@param value - проверяемое значение
+*/
+void CheckValue(const double value);
 /**
- * @brief точка входа в программу
- * @return возвращает 0, если программа выполнена корректно
- */
+@brief переводит байты в мегабайты
+@param bytes - объем информации в байтах
+@param bytesInKb - количество байт в килобайте
+@return объем информации в мегабайтах
+*/
+double ConvertToMegabytes(const double bytes, const double bytesInKb);
+/**
+@brief переводит байты в гигабайты
+@param bytes - объем информации в байтах
+@param bytesInKb - количество байт в килобайте
+@return объем информации в гигабайтах
+*/
+double ConvertToGigabytes(const double bytes, const double bytesInKb);
+/**
+@brief точка входа в программу
+@return возвращает 0, если программа выполнена корректно
+*/
 int main()
 {
-    double R, a;
-
-    printf("Введите радиус шара R: ");
-    if (scanf("%lf", &R) != 1)
-    {
-        printf("Ошибка ввода радиуса\n");
-        return 1;
-    }
-
-    printf("Введите угол a в градусах: ");
-    if (scanf("%lf", &a) != 1)
-    {
-        printf("Ошибка ввода угла\n");
-        return 1;
-    }
-
-    if (R <= 0 || a <= 0 || a >= 180)
-    {
-        printf("Ошибка: R > 0, 0 < a < 180\n");
-        return 1;
-    }
-
-    printf("R = %.3f\n", R);
-    printf("a = %.3f\n", a);
-
-    printf("V = %.3f\n", A(R, a));
-    printf("S = %.3f\n", B(R, a));
-
-    return 0;
+const double BYTES_IN_KB = 1024.0
+printf("Enter volume of information in bytes:\n");
+double bytes = GetValue();
+CheckValue(bytes);
+printf("\nResults\n");
+printf("Volume in Megabytes: %.4lf MB\n", ConvertToMegabytes(bytes, BYTES_IN_KB));
+printf("Volume in Gigabytes: %.6lf GB\n", ConvertToGigabytes(bytes, BYTES_IN_KB));
+return 0;
 }
-
-double A(const double R, const double a)
+double GetValue()
 {
-    const double PI = acos(-1.0);
-    double angle = a * PI / 180.0;
-
-    double r = R * sin(angle);
-    double h = R * (1 + cos(angle));
-
-    return PI * pow(r, 2.0) * h / 3.0;
+double value = 0.0;
+if (scanf("%lf", &value) != 1)
+{
+printf("Error: incorrect type\n");
+exit(1);
 }
-
-double B(const double R, const double a)
+return value;
+}
+void CheckValue(const double value)
 {
-    const double PI = acos(-1.0);
-    double angle = a * PI / 180.0;
-
-    double r = R * sin(angle);
-    double h = R * (1 + cos(angle));
-    double l = sqrt(pow(r, 2.0) + pow(h, 2.0));
-
-    return PI * r * (r + l);
+if (value <= 0)
+{
+printf("Error: value need be positive or not be 0\n");
+exit(1);
+}
+}
+double ConvertToMegabytes(const double bytes, const double bytesInKb)
+{
+return bytes / (bytesInKb * bytesInKb);
+}
+double ConvertToGigabytes(const double bytes, const double bytesInKb)
+{
+return bytes / (bytesInKb * bytesInKb * bytesInKb);
 }
