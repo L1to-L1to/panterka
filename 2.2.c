@@ -6,7 +6,7 @@
 @brief вычисляет значение функции по заданной формуле
 @return рассчитанное значение
 */
-double getDouble(void);
+double getDouble();
 /**
 @brief вычисляет значение функции по заданной формуле
 @param x - значение переменной х
@@ -17,7 +17,7 @@ double y(const double x, const double a);
 @brief точка входа в программу
 @return 0, если программа выполнена корректно, иначе не 0
 */
-int main(void)
+int main()
 {
 const double a = 0.9;
 printf("Enter x: ");
@@ -25,7 +25,7 @@ double x = getDouble();
 printf("y = %lf\n",y(x));
 return 0;
 }
-double getDouble(void)
+double getDouble()
 {
 double value = 0.0;
 if (scanf("%lf",&value) != 1)
