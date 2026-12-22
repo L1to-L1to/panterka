@@ -30,7 +30,7 @@ double ConvertToGigabytes(const double bytes, const double bytesInKb);
 */
 int main()
 {
-const double BYTES_IN_KB = 1024.0
+const double BYTES_IN_KB = 1024.0;
 printf("Enter volume of information in bytes:\n");
 double bytes = GetValue();
 CheckValue(bytes);
