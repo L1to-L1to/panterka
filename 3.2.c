@@ -6,14 +6,14 @@
 @brief Считывает целое число с клавиатуры.
 @param message Указатель на строку-приглашение.
 @return Считанное значение типа int.
-/
-int getInt(const char message);
+*/
+int getInt(const char* message);
 /**
 @brief Считывает вещественное число с клавиатуры.
 @param message Указатель на строку-приглашение.
 @return Считанное значение типа double.
-/
-double getValue(const char message);
+*/
+double getValue(const char* message);
 /**
 @brief Проверяет, что n > 0.
 @param n Проверяемое значение.
@@ -53,7 +53,7 @@ checkPositive(n);
 double e = getValue("Enter e: ");
 checkEpsilon(e);
 printf("Summ of %d elements is: %lf\n", n, sumN(n));
-printf("Summ of elements less %.0lf is: %lf\n", e, sumE(e));
+printf("Sum with precision %g is: %if/n", e, sumE(e));
 return 0;
 }
 double getValue(const char* message)
@@ -120,7 +120,7 @@ double sumE(const double e)
 double a = 1.0;
 double result = 0;
 int i = 0;
-while (fabs(a) >= e - DBL_EPSILON)
+while (fabs(a) >= e)
 {
 result += a;
 a *= getCoef(i);
