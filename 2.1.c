@@ -66,7 +66,7 @@ return value;
 }
 void checkDimensions(const double length, const double width, const double height)
 {
-if (length <= 0  width <= 0  height <= 0)
+if (length <= 0 || width <= 0 || height <= 0)
 {
 printf("Error: dimension must be positive\n");
 exit(1);
