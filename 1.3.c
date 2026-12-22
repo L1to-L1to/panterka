@@ -6,7 +6,7 @@
 @param R2 - значение переменной R2
 @param R3 - значение переменной R3
 @return рассчитанное значение
-/
+*/
 double R(const double R1, const double R2, const double R3);
 /*
 @brief точка входа в программу
