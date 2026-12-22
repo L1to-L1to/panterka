@@ -4,8 +4,8 @@
 @brief Возвращает пожелание в зависимости от времени суток
 @param hour Время суток в часах
 @return Указатель на строку с пожеланием
-/
-const char getGreeting(const int hour);
+*/
+const char* getGreeting(const int hour);
 /**
 @brief Считывает с клавиатуры целое число
 @return Считанное значение
