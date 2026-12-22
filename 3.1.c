@@ -7,32 +7,32 @@
 @brief вычисляет значение функции по заданной формуле
 @param x - значение переменной х
 @return рассчитанное значение функции
-/
+*/
 double getY(const double x);
-/*
+/**
 @brief проверяет, принадлежит ли значение x области определения функции(ОДЗ)
 @param x - значение переменной х
 @return true, если значение принадлежит ОДЗ, иначе false
-/
+*/
 bool isOOF(const double x);
-/*
+/**
 @brief запрашивает у пользователя ввод значения и обрабатывает ошибки ввода
-@param massage - указатель на строку с приглашением к вводу
+@param message - указатель на строку с приглашением к вводу
 @return введенное пользователем значение
-/
-double getValue(const char message);
+*/
+double getValue(const char* message);
 /**
 @brief проверяет корректность шага
 @param step - значение шага
-/
+*/
 void checkStep(const double step);
-/*
+/**
 @brief проверяет корректность заданного отрезка
 @param xbegin - начало отрезка
 @param xend - конец отрезка
-/
+*/
 void checkSegment(const double xbegin,const double xend);
-/*
+/**
 @brief точка входа в программу
 @return 0, если программа выполнена корректно, иначе не 0
 */
@@ -43,7 +43,7 @@ double xend = getValue("Enter segment end: ");
 double step = getValue("Enter step: ");
 checkStep(step);
 checkSegment(xbegin,xend);
-for (double x = xbegin; x < xend + step / 2.0; x += step)
+for (double x = xbegin; x < xend; x += step)
 {
 if (isOOF(x))
 {
