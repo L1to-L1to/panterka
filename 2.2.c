@@ -6,25 +6,26 @@
 @brief вычисляет значение функции по заданной формуле
 @return рассчитанное значение
 */
-double getDouble();
+double getDouble(void);
 /**
 @brief вычисляет значение функции по заданной формуле
 @param x - значение переменной х
 @return рассчитанное значение
 */
-double y(const double x);
+double y(const double x, const double a);
 /**
 @brief точка входа в программу
 @return 0, если программа выполнена корректно, иначе не 0
 */
-int main()
+int main(void)
 {
+const double a = 0.9;
 printf("Enter x: ");
 double x = getDouble();
 printf("y = %lf\n",y(x));
 return 0;
 }
-double getDouble()
+double getDouble(void)
 {
 double value = 0.0;
 if (scanf("%lf",&value) != 1)
@@ -34,10 +35,9 @@ exit(1);
 }
 return value;
 }
-double y(const double x)
+double y(const double x, const double a)
 {
-const double a = 0.9;
-if (x>1)
+if (x > 1)
 {
 return a * log10(x) + sqrt(fabs(x));
 }
